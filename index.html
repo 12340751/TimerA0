@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Timer — Твой ритм продуктивности</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-container" id="bg-container"></div>
+    <div class="overlay"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="logo">Aura Timer</h1>
+            <nav class="mode-selector">
+                <button class="mode-btn active" data-mode="timer" id="btn-timer">Таймер</button>
+                <button class="mode-btn" data-mode="stopwatch" id="btn-stopwatch">Секундомер</button>
+                <button class="mode-btn" data-mode="alarm" id="btn-alarm">Будильник</button>
+            </nav>
+        </header>
+
+        <section class="display-section">
+            <div class="glass-card">
+                <div class="display-wrapper">
+                    <div id="display-time" class="time-display">00:25:00</div>
+                    <div id="alarm-status" class="status-text hidden">Будильник установлен</div>
+                </div>
+
+                <div class="controls">
+                    <div id="timer-inputs" class="inputs-row">
+                        <input type="number" id="input-h" min="0" max="23" placeholder="ЧЧ" class="time-input">
+                        <span class="separator">:</span>
+                        <input type="number" id="input-m" min="0" max="59" placeholder="ММ" class="time-input" value="25">
+                        <span class="separator">:</span>
+                        <input type="number" id="input-s" min="0" max="59" placeholder="СС" class="time-input" value="00">
+                    </div>
+                    
+                    <div id="alarm-inputs" class="inputs-row hidden">
+                        <input type="time" id="input-alarm-time" class="time-input large">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="btn-start" class="btn btn-primary" title="Старт">
+                            <i data-lucide="play"></i>
+                        </button>
+                        <button id="btn-pause" class="btn btn-secondary hidden" title="Пауза">
+                            <i data-lucide="pause"></i>
+                        </button>
+                        <button id="btn-reset" class="btn btn-ghost" title="Сброс">
+                            <i data-lucide="rotate-ccw"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <button id="btn-theme" class="theme-cycle-btn" title="Сменить фон">
+                <i data-lucide="palette"></i>
+                <span>Сменить атмосферу</span>
+            </button>
+        </footer>
+    </main>
+
+    <audio id="alarm-sound" preload="auto">
+        <source src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
